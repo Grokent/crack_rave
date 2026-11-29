@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Fixed the Thunderstore listing banner not updating: the listing image now uses a
+  commit-pinned URL so CDN caching cannot serve an old copy.
+
 ## 1.0.1
 
 - New release art: updated Thunderstore icon and GitHub banner.

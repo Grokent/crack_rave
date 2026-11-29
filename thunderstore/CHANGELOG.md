@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Fixed the listing banner: pinned the image URL so the CDN serves the new art.
+
 ## 1.0.1
 
 - New release art: updated icon and banner.

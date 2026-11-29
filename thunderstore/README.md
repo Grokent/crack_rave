@@ -4,7 +4,7 @@ Adds a **dance break** to CRACK. The event joins the normal world-event rotation
 and can also be started on demand with the console command **`DANCEBREAK`** from
 an in-game computer.
 
-![CRACK Rave](https://raw.githubusercontent.com/Grokent/CRACK-Rave/main/docs/images/crack-rave-banner.webp)
+![CRACK Rave](https://raw.githubusercontent.com/Grokent/CRACK-Rave/ac06872/docs/images/crack-rave-banner.webp)
 
 ## What it does
 

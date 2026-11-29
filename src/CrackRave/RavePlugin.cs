@@ -20,7 +20,7 @@ namespace CrackRave
     public sealed class RavePlugin : BaseUnityPlugin
     {
         public const string Guid = "Grokent.CrackRave";
-        public const string Version = "1.0.1";
+        public const string Version = "1.0.2";
 
         internal static RavePlugin Instance;
         internal static ManualLogSource Log;
