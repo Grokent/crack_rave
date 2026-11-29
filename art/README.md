@@ -51,6 +51,11 @@ The script writes into `art/renders`, `art/icons`, and `art/model`.
 
 ## Release art (Thunderstore icon + GitHub banner)
 
+> **Note:** the shipped icon and banner are the final generated images supplied
+> for the release. The scripts below are the earlier procedural composite — they
+> are kept for reference and will overwrite the shipped art if run.
+
+
 `render_floor_stick.py` renders one green stick on the floor (`renders/glowstick-green-floor.png`)
 with a low camera angle, so it keeps its foreshortening instead of looking like a
 flat sticker. `make_release_art.py` composites the release art from that render

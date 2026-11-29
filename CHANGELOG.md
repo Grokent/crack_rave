@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- New release art: updated Thunderstore icon and GitHub banner.
+
 ## 1.0.0
 
 - Added the dance break as a world event in the random rotation, with a console

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- New release art: updated icon and banner.
+
 ## 1.0.0
 
 - Dance break added to the random world-event rotation, plus a `DANCEBREAK`
