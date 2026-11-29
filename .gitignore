@@ -1,0 +1,15 @@
+bin/
+obj/
+tools/
+release/
+dist/
+thunderstore/dist/
+thunderstore/candidates/
+*.publish.json
+AGENTS.md
+PLAN.md
+.DS_Store
+*.blend1
+__pycache__/
+*.pyc
+tools

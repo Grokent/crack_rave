@@ -1,0 +1,37 @@
+# CRACK Rave
+
+Adds a **dance break** to CRACK. The event joins the normal world-event rotation,
+and can also be started on demand with the console command **`DANCEBREAK`** from
+an in-game computer.
+
+![CRACK Rave](https://raw.githubusercontent.com/Grokent/CRACK-Rave/main/docs/images/crack-rave-banner.webp)
+
+## What it does
+
+- Cuts the lights for the duration, then restores them.
+- Puts eight glowing necklaces on a table beside the pizza table.
+- Spawns eight pickupable, throwable glowsticks in eight colours, each with a
+  coloured light and an optional motion trail.
+- Runs a room-sign light show and turns the golf-cart roof bars into red/blue
+  police lights.
+- Sweeps the egg scanner around the room with a rotating laser show.
+- Mutes the game music and plays a six-track dance-break rotation instead, with
+  crossfades between tracks.
+
+The event is server-authoritative and works in co-op. Every player should have
+the same version installed.
+
+## Configuration
+
+`BepInEx/config/Grokent.CrackRave.cfg` covers duration, glowstick count, whether
+the lights cut, music trim, throw strength, trails, sign and cart light shows.
+The dance-break music follows the in-game music and master volume sliders.
+
+## Notes
+
+- Requires BepInEx 5.4.23 x64 (installed automatically by the mod manager).
+- All six music tracks are included in the package.
+- This mod was built with AI assistance and is tagged as AI-generated.
+
+All credit for CRACK, its code and its assets belongs to **Rafoli**. This is an
+unofficial fan mod that redistributes no game code or game assets.

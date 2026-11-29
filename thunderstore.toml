@@ -1,0 +1,25 @@
+# Thunderstore packaging config for CRACK Rave.
+# See the Thunderstore workspace README for packaging rules.
+
+[defaults]
+namespace = "Grokent"
+community = "crack"
+icon = "thunderstore/icon.png"
+readme = "thunderstore/README.md"
+changelog = "thunderstore/CHANGELOG.md"
+nsfw = false
+
+[defaults.version]
+file = "src/CrackRave/RavePlugin.cs"
+regex = 'Version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"'
+
+[[package]]
+name = "Crack_Rave"
+description = "Adds a dance-break event: blackout, glowsticks, glowing necklaces, police light bars, a scanner laser show and a six-track music rotation."
+website_url = "https://github.com/Grokent/CRACK-Rave"
+categories = ["mods", "ai-generated"]
+dependencies = ["BepInEx-BepInExPack-5.4.2305"]
+
+[package.payload]
+"src/CrackRave/bin/Release/CrackRave.dll" = "BepInEx/plugins/CrackRave/"
+"audio/" = "BepInEx/plugins/CrackRave/audio/"
