@@ -95,4 +95,4 @@ rights to the game and its assets remain with them.
 Built with [BepInEx](https://github.com/BepInEx/BepInEx) and
 [Harmony](https://github.com/pardeike/Harmony).
 
-Repository: <https://github.com/Grokent/CRACK-Rave>
+Repository: <https://github.com/Grokent/crack_rave>
