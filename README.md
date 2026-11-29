@@ -82,13 +82,17 @@ who has music at 50% hears the dance break at 50% as well.
 The project expects the game at `~/.local/share/Steam/steamapps/common/CRACK`
 (override with `GAME_DIR=...`).
 
-## Credits
+## License and credits
 
-- CRACK, its world and its assets: **Rafoli**.
-- Plugin, art and music package: **Grokent**.
-- Built with [BepInEx](https://github.com/BepInEx/BepInEx) and
-  [Harmony](https://github.com/pardeike/Harmony).
+The plugin's own code is MIT licensed (see `LICENSE`). BepInEx and Harmony are
+compile-time references and are not redistributed in this repository; see
+`THIRD_PARTY_NOTICES.md`.
 
-## Licence
+CRACK and all related content are © Rafoli. This is an unofficial, fan-made,
+**AI-generated** mod with no affiliation with or endorsement from Rafoli. All
+rights to the game and its assets remain with them.
 
-MIT. See [LICENSE](LICENSE).
+Built with [BepInEx](https://github.com/BepInEx/BepInEx) and
+[Harmony](https://github.com/pardeike/Harmony).
+
+Repository: <https://github.com/Grokent/CRACK-Rave>

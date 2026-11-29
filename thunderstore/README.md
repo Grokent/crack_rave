@@ -31,7 +31,14 @@ The dance-break music follows the in-game music and master volume sliders.
 
 - Requires BepInEx 5.4.23 x64 (installed automatically by the mod manager).
 - All six music tracks are included in the package.
-- This mod was built with AI assistance and is tagged as AI-generated.
+- The event is server-authoritative; install it on the host, and every client
+  should have the same version.
 
-All credit for CRACK, its code and its assets belongs to **Rafoli**. This is an
-unofficial fan mod that redistributes no game code or game assets.
+## AI use disclosure
+
+This project is **100% vibe coded and 100% the product of AI use**. It is an
+unofficial fan mod and is tagged as AI-generated.
+
+All credit for CRACK, its code and its assets belongs to **Rafoli**. This mod
+redistributes no game code or game assets and has no affiliation with or
+endorsement from Rafoli.

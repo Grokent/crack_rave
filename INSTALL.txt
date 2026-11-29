@@ -1,0 +1,67 @@
+CRACK RAVE (1.0.0)
+==================
+
+WHAT THIS IS
+  A standalone BepInEx 5 / Harmony plugin that adds a dance-break world event
+  to CRACK: the lights cut, glowing necklaces and throwable glowsticks come
+  out, the room signs and golf carts start strobing, the egg scanner throws a
+  laser show, and a six-track music rotation takes over.
+
+DISCLAIMER
+  This project is 100% vibe coded and 100% the product of AI use. It is an
+  unofficial fan project. I make no claims of ownership over CRACK or anything
+  derived from it. All credit and all rights belong to Rafoli. No game code or
+  game asset files are redistributed here.
+
+REQUIREMENTS
+  - Windows 10/11, or Linux / Steam Deck (native or Proton)
+  - CRACK installed through Steam
+  - BepInEx 5.4.23.6 or newer 5.x (the Thunderstore install pulls it in)
+
+INSTALL - RECOMMENDED
+  Install from Thunderstore with r2modman or Gale:
+    https://thunderstore.io/c/crack/p/Grokent/Crack_Rave/
+  BepInEx is installed automatically from the BepInExPack dependency.
+
+INSTALL - MANUAL
+  1. Close CRACK.
+  2. Install BepInEx 5.4.23.6 or newer 5.x for CRACK.
+  3. Copy the CrackRave folder (the DLL and its audio folder) into:
+       BepInEx/plugins/CrackRave/
+  4. Native Linux only: add this once under Steam > CRACK > Properties >
+     Launch Options. Native Windows needs no launch option.
+       ./run_bepinex.sh %command%
+  5. Launch CRACK through Steam normally.
+
+USING IT
+  - The dance break joins the normal world-event rotation and can appear on
+    its own.
+  - Start it on demand from an in-game computer with the command:
+       DANCEBREAK
+  - Glowsticks are pickupable and throwable. Necklaces are picked up from the
+    table beside the pizza table and worn in the hat slot.
+  - The event cleans up after itself: props are removed and the lights return.
+
+LOGS AND SETTINGS
+  Log:    BepInEx/LogOutput.log
+  Look for: Rave loaded
+  Config: BepInEx/config/Grokent.CrackRave.cfg
+  The config covers duration, glowstick count, blackout, music trim, throw
+  strength, trails, and the sign / cart light shows. Music volume follows the
+  in-game music and master sliders.
+
+UNINSTALL
+  Delete BepInEx/plugins/CrackRave/
+  Remove BepInEx itself only if you do not use any other BepInEx mod.
+
+NOTE
+  CRACK detects mod loaders itself. As with any BepInEx plugin, the save and
+  session are marked modded, which disables leaderboard uploads and modded-host
+  co-op restrictions. Offline play is unaffected. Every player in a co-op
+  session needs the same mod version.
+
+  BepInEx on Windows injects through winhttp.dll. Some antivirus tools may flag
+  it as a false positive; that file is part of the standard BepInEx mod loader.
+
+  CRACK and all related content belong to Rafoli. This is an unofficial,
+  AI-generated fan mod with no affiliation with or endorsement from Rafoli.
