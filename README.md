@@ -31,6 +31,18 @@ When it runs:
 - the game's music is muted and a seven-track rave rotation plays instead,
 - everything is cleaned up and the lights come back when the event ends.
 
+## Boombox station
+
+The same seven tracks are also available as a **RAVE** station on the boombox
+radio, after the game's four stations. The station plays the tracks in a fixed
+order and keeps every player on the same point in the playlist.
+
+It is compatible with [Custom Radio](https://thunderstore.io/c/crack/p/khovanet/Custom_Radio/):
+when that mod is installed, RAVE is added after its stations using its own
+station list instead of replacing or overriding it. It has been tested against
+Khovanet's Custom Radio 0.1.2. Players who want to hear the station should have
+this mod installed; the event itself is unaffected.
+
 The event is server-authoritative: the host spawns everything and syncs it, and
 each client drives its own light show and music from that state. Every player in
 a session should have the same version installed.
@@ -65,6 +77,7 @@ dependency.
 | `Rave/TrailThickness` | `0.09` | Thickness of each trail strand. |
 | `Rave/SignLightShow` | `true` | Animate the room signs. |
 | `Rave/CartPoliceLights` | `true` | Red/blue police alternation on the golf-cart roof bars. |
+| `Radio/RaveStation` | `true` | Add a RAVE station to the boombox radio. |
 | `Debug/VerboseLogging` | `false` | Extra diagnostics in the BepInEx log. |
 | `Debug/EnableTestHotkeys` | `false` | Development only: F10 starts the event, F9 ends it. Leave off in normal play. |
 

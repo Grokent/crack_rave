@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Added a **RAVE** station to the boombox radio, carrying the same seven-track
+  rotation. The station is appended after the game's stations and stays in sync
+  across players.
+- Custom Radio compatibility: when `khovanet-Custom_Radio` is installed, the
+  RAVE station is added to its station list through an additive hook rather than
+  replacing its patches. Tested against Custom Radio 0.1.2.
+
 ## 1.0.3
 
 - Fixed music tracks that silently failed to play. Two tracks generated with

@@ -20,12 +20,12 @@ namespace CrackRave
     public sealed class RavePlugin : BaseUnityPlugin
     {
         public const string Guid = "Grokent.CrackRave";
-        public const string Version = "1.0.3";
+        public const string Version = "1.1.0";
 
         internal static RavePlugin Instance;
         internal static ManualLogSource Log;
 
-        private static readonly string[] TrackFiles =
+        internal static readonly string[] TrackFiles =
         {
             "sunrise-trance-01.ogg",
             "sunrise-trance-02.ogg",
@@ -36,7 +36,7 @@ namespace CrackRave
             "i-dream-of-eggs.ogg",
         };
 
-        private static readonly float[] TrackLengths =
+        internal static readonly float[] TrackLengths =
         {
             186.9f,
             183.8f,
@@ -60,6 +60,7 @@ namespace CrackRave
         private ConfigEntry<bool> _cartLights;
         private ConfigEntry<bool> _verbose;
         private ConfigEntry<bool> _testHotkeys;
+        private ConfigEntry<bool> _station;
 
         private bool _active;
         private bool _handlersRegistered;
@@ -108,11 +109,18 @@ namespace CrackRave
             _verbose = Config.Bind("Debug", "VerboseLogging", false, "Log event details.");
             _testHotkeys = Config.Bind("Debug", "EnableTestHotkeys", false,
                 "Enable F10 (start) and F9 (end) test hotkeys for development.");
+            _station = Config.Bind("Radio", "RaveStation", true,
+                "Add a RAVE station to the boombox radio with the same music.");
             GlowstickVisual.ThrowMultiplier = _throwMultiplier.Value;
             GlowstickVisual.TrailsEnabled = _trails.Value;
             GlowstickVisual.TrailWidth = Mathf.Clamp(_trailThickness.Value, 0.02f, 0.2f);
 
             new Harmony(Guid).PatchAll();
+            if (_station.Value)
+            {
+                Harmony stationHarmony = new Harmony(Guid + ".station");
+                RaveStation.Initialize(stationHarmony);
+            }
             Logger.LogInfo("Rave loaded. Runs from the random event rotation, the lab console, or test hotkeys.");
         }
 
@@ -216,7 +224,7 @@ namespace CrackRave
             }
         }
 
-        private static string PluginDirectory =>
+        internal static string PluginDirectory =>
             Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
         private void StartRave()

@@ -17,6 +17,9 @@ an in-game computer.
 - Sweeps the egg scanner around the room with a rotating laser show.
 - Mutes the game music and plays a seven-track dance-break rotation instead, with
   crossfades between tracks.
+- Adds a **RAVE** station to the boombox radio with the same rotation, after the
+  game's stations. It coexists with Khovanet's Custom Radio instead of overriding
+  it (tested against Custom Radio 0.1.2).
 
 The event is server-authoritative and works in co-op. Every player should have
 the same version installed.
