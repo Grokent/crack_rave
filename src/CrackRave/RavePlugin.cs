@@ -12,6 +12,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Networking;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 namespace CrackRave
@@ -20,7 +21,7 @@ namespace CrackRave
     public sealed class RavePlugin : BaseUnityPlugin
     {
         public const string Guid = "Grokent.CrackRave";
-        public const string Version = "1.1.0";
+        public const string Version = "1.2.0";
 
         internal static RavePlugin Instance;
         internal static ManualLogSource Log;
@@ -58,6 +59,8 @@ namespace CrackRave
         private ConfigEntry<float> _trailThickness;
         private ConfigEntry<bool> _signShow;
         private ConfigEntry<bool> _cartLights;
+        private ConfigEntry<bool> _bubbles;
+        private ConfigEntry<int> _bubbleRate;
         private ConfigEntry<bool> _verbose;
         private ConfigEntry<bool> _testHotkeys;
         private ConfigEntry<bool> _station;
@@ -106,6 +109,12 @@ namespace CrackRave
             _signShow = Config.Bind("Rave", "SignLightShow", true, "Animate the room signs during the rave.");
             _cartLights = Config.Bind("Rave", "CartPoliceLights", true,
                 "Flash the golf-cart roof light bars red/blue in a police wig-wag.");
+            _bubbles = Config.Bind("Rave", "Bubbles", true,
+                "Release floating bubbles from the ceiling during the event.");
+            _bubbleRate = Config.Bind("Rave", "BubbleRate", 20,
+                new ConfigDescription(
+                    "Bubbles emitted per second during the event. Lower this on slower GPUs; 0 disables them.",
+                    new AcceptableValueRange<int>(0, 80)));
             _verbose = Config.Bind("Debug", "VerboseLogging", false, "Log event details.");
             _testHotkeys = Config.Bind("Debug", "EnableTestHotkeys", false,
                 "Enable F10 (start) and F9 (end) test hotkeys for development.");
@@ -116,6 +125,7 @@ namespace CrackRave
             GlowstickVisual.TrailWidth = Mathf.Clamp(_trailThickness.Value, 0.02f, 0.2f);
 
             new Harmony(Guid).PatchAll();
+            SceneManager.sceneLoaded += OnSceneLoaded;
             if (_station.Value)
             {
                 Harmony stationHarmony = new Harmony(Guid + ".station");
@@ -280,6 +290,10 @@ namespace CrackRave
             {
                 RaveScannerShow.BeginLocal();
             }
+            if (_bubbles.Value)
+            {
+                RaveBubbles.Begin(_bubbleRate.Value);
+            }
             _timer = StartCoroutine(TimerRoutine());
             _trackRoutine = StartCoroutine(TrackRoutine());
 
@@ -294,6 +308,68 @@ namespace CrackRave
             if (_active)
             {
                 EndRave("timer");
+            }
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (_active || (_sourceA != null && _sourceA.isPlaying) ||
+                (_sourceB != null && _sourceB.isPlaying))
+            {
+                AbortRave("scene " + scene.name);
+            }
+        }
+
+        /// <summary>
+        /// Stops the rave locally without network traffic. Used when the player
+        /// leaves the level (main menu, disconnect) so the music cannot outlive
+        /// the scene it belongs to.
+        /// </summary>
+        internal void AbortRave(string reason)
+        {
+            bool wasActive = _active;
+            _active = false;
+            if (_timer != null)
+            {
+                StopCoroutine(_timer);
+                _timer = null;
+            }
+            if (_trackRoutine != null)
+            {
+                StopCoroutine(_trackRoutine);
+                _trackRoutine = null;
+            }
+            if (_musicLoad != null)
+            {
+                StopCoroutine(_musicLoad);
+                _musicLoad = null;
+            }
+            if (_crossfade != null)
+            {
+                StopCoroutine(_crossfade);
+                _crossfade = null;
+            }
+            if (_fade != null)
+            {
+                StopCoroutine(_fade);
+                _fade = null;
+            }
+
+            StopMusic(false);
+            SetMusicSuppressed(false);
+            _musicSuppressed = false;
+            _musicSaved = false;
+            RaveRadio.SetMuted(false);
+            ReleaseTable();
+            _sticks.Clear();
+            _hats.Clear();
+            RaveLightShow.End();
+            RaveTentacleShow.End(false);
+            RaveScannerShow.End();
+            RaveBubbles.End();
+            if (wasActive)
+            {
+                Log?.LogInfo("[Rave] aborted (" + reason + ").");
             }
         }
 
@@ -366,6 +442,7 @@ namespace CrackRave
             RaveLightShow.End();
             RaveTentacleShow.End(true);
             RaveScannerShow.End();
+            RaveBubbles.End();
 
             SetBlackout(false);
             Log?.LogInfo("[Rave] ended (" + reason + ").");
@@ -749,7 +826,7 @@ namespace CrackRave
             return ExpandPoints(pool, count, 0.16f);
         }
 
-        private static bool TryGetTablePoints(out List<Vector3> stickPoints, out List<Vector3> hatPoints)
+        internal static bool TryGetTablePoints(out List<Vector3> stickPoints, out List<Vector3> hatPoints)
         {
             stickPoints = new List<Vector3>();
             hatPoints = new List<Vector3>();
@@ -908,6 +985,10 @@ namespace CrackRave
                 RaveScannerShow.BeginLocal();
                 StartMusic(message.track);
                 EnsureTable();
+                if (_bubbles.Value)
+                {
+                    RaveBubbles.Begin(_bubbleRate.Value);
+                }
                 SetMusicSuppressed(true);
                 RaveRadio.SetMuted(true);
             }
@@ -920,6 +1001,7 @@ namespace CrackRave
                 RaveLightShow.End();
                 RaveTentacleShow.End(false);
                 RaveScannerShow.End();
+                RaveBubbles.End();
                 SetBlackout(false);
                 StopMusic(true);
                 SetMusicSuppressed(false);
@@ -1243,6 +1325,31 @@ namespace CrackRave
             {
                 Log?.LogInfo(message);
             }
+        }
+
+        [HarmonyPatch(typeof(MyNetworkManager), "ReturnToMenu", new Type[0])]
+        private static class ReturnToMenuPatch
+        {
+            [HarmonyPrefix]
+            private static void Prefix()
+            {
+                Instance?.AbortRave("return to menu");
+            }
+        }
+
+        [HarmonyPatch(typeof(MyNetworkManager), "ReturnToMenu", new[] { typeof(string) })]
+        private static class ReturnToMenuErrorPatch
+        {
+            [HarmonyPrefix]
+            private static void Prefix()
+            {
+                Instance?.AbortRave("return to menu");
+            }
+        }
+
+        private void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
     }

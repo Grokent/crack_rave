@@ -28,6 +28,7 @@ When it runs:
 - eight glowsticks in eight colours spawn for players to pick up and throw,
 - room signs chase and pulse, and golf-cart roof bars alternate red and blue,
 - the egg scanner sweeps the room and projects a rotating laser show,
+- slow soap bubbles drift down from the ceiling and pop when they hit anything,
 - the game's music is muted and a seven-track rave rotation plays instead,
 - everything is cleaned up and the lights come back when the event ends.
 
@@ -77,6 +78,8 @@ dependency.
 | `Rave/TrailThickness` | `0.09` | Thickness of each trail strand. |
 | `Rave/SignLightShow` | `true` | Animate the room signs. |
 | `Rave/CartPoliceLights` | `true` | Red/blue police alternation on the golf-cart roof bars. |
+| `Rave/Bubbles` | `true` | Slow bubbles drift down from the ceiling and pop on contact. |
+| `Rave/BubbleRate` | `20` | Bubbles emitted per second (0–80). Lower for slower GPUs; `0` disables them. |
 | `Radio/RaveStation` | `true` | Add a RAVE station to the boombox radio. |
 | `Debug/VerboseLogging` | `false` | Extra diagnostics in the BepInEx log. |
 | `Debug/EnableTestHotkeys` | `false` | Development only: F10 starts the event, F9 ends it. Leave off in normal play. |

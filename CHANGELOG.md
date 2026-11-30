@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- Added iridescent soap bubbles that fill the main chamber, drift down and pop
+  on contact with the world, players or items.
+- Added `Rave/Bubbles` (on/off) and `Rave/BubbleRate` (bubbles per second,
+  default 20, range 0-80) so the effect can be reduced or disabled on slower
+  GPUs.
+- Rave music now stops when the player returns to the main menu or leaves the
+  level, instead of continuing over the menu.
+
 ## 1.1.0
 
 - Added a **RAVE** station to the boombox radio, carrying the same seven-track

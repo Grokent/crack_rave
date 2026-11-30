@@ -15,6 +15,16 @@ an in-game computer.
 - Runs a room-sign light show and turns the golf-cart roof bars into red/blue
   police lights.
 - Sweeps the egg scanner around the room with a rotating laser show.
+- Drifts iridescent soap bubbles through the main chamber; they pop on contact.
+
+## Performance
+
+The bubble effect is client-side and can be tuned in
+`BepInEx/config/Grokent.CrackRave.cfg`:
+
+- `Rave/Bubbles = false` turns it off entirely.
+- `Rave/BubbleRate` controls bubbles per second (default `20`, range `0–80`).
+  Lower it on slower GPUs; `0` behaves like disabling the effect.
 - Mutes the game music and plays a seven-track dance-break rotation instead, with
   crossfades between tracks.
 - Adds a **RAVE** station to the boombox radio with the same rotation, after the

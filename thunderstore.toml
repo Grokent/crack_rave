@@ -15,7 +15,7 @@ regex = 'Version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"'
 
 [[package]]
 name = "Crack_Rave"
-description = "Adds a dance-break event: blackout, glowsticks, glowing necklaces, police light bars, a scanner laser show and a seven-track music rotation."
+description = "Adds a dance-break event: blackout, glowsticks, glowing necklaces, police light bars, a scanner laser show, bubbles and a seven-track music rotation."
 website_url = "https://github.com/Grokent/crack_rave"
 categories = ["mods", "ai-generated"]
 dependencies = ["BepInEx-BepInExPack-5.4.2305"]
