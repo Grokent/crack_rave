@@ -13,3 +13,4 @@ PLAN.md
 __pycache__/
 *.pyc
 tools
+*.pid

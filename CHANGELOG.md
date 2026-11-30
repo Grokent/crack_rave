@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3
+
+- Fixed music tracks that silently failed to play. Two tracks generated with
+  Suno carried embedded cover art, and converting them to Ogg kept that artwork
+  as a video stream inside the file, so Unity's audio loader rejected them. All
+  bundled tracks are now audio-only Vorbis.
+- Refreshed the rotation with Suno tracks: Hardhouse Folk 1 and 2 were replaced
+  by Eggscelent, Work, and I Dream of Eggs. The rotation is now seven tracks.
+
 ## 1.0.2
 
 - Fixed the Thunderstore listing banner not updating: the listing image now uses a

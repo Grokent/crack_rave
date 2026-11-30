@@ -2,7 +2,7 @@
 
 A standalone BepInEx 5 / Harmony plugin that adds a **dance break** to CRACK: the
 lights cut, glowing necklaces and glowsticks come out, the room signs and golf
-carts start strobing, the egg scanner throws a laser show, and a six-track
+carts start strobing, the egg scanner throws a laser show, and a seven-track
 rotation takes over the music.
 
 ![CRACK Rave](docs/images/crack-rave-banner.webp)
@@ -28,7 +28,7 @@ When it runs:
 - eight glowsticks in eight colours spawn for players to pick up and throw,
 - room signs chase and pulse, and golf-cart roof bars alternate red and blue,
 - the egg scanner sweeps the room and projects a rotating laser show,
-- the game's music is muted and a six-track rave rotation plays instead,
+- the game's music is muted and a seven-track rave rotation plays instead,
 - everything is cleaned up and the lights come back when the event ends.
 
 The event is server-authoritative: the host spawns everything and syncs it, and

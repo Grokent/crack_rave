@@ -20,7 +20,7 @@ namespace CrackRave
     public sealed class RavePlugin : BaseUnityPlugin
     {
         public const string Guid = "Grokent.CrackRave";
-        public const string Version = "1.0.2";
+        public const string Version = "1.0.3";
 
         internal static RavePlugin Instance;
         internal static ManualLogSource Log;
@@ -29,20 +29,22 @@ namespace CrackRave
         {
             "sunrise-trance-01.ogg",
             "sunrise-trance-02.ogg",
-            "hardhouse-folk-01.ogg",
-            "hardhouse-folk-02.ogg",
             "get-cracking.ogg",
             "morale-will-be-raised.ogg",
+            "eggscelent.ogg",
+            "work.ogg",
+            "i-dream-of-eggs.ogg",
         };
 
         private static readonly float[] TrackLengths =
         {
             186.9f,
             183.8f,
-            156.6f,
-            176.95f,
             214.4f,
             219.96f,
+            229.88f,
+            243.2f,
+            283.44f,
         };
 
         private const float CrossfadeSeconds = 3f;

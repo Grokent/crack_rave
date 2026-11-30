@@ -10,16 +10,6 @@
     "duration": 183.8
   },
   {
-    "file": "hardhouse-folk-01.ogg",
-    "title": "Hardhouse Folk 1",
-    "duration": 156.6
-  },
-  {
-    "file": "hardhouse-folk-02.ogg",
-    "title": "Hardhouse Folk 2",
-    "duration": 176.95
-  },
-  {
     "file": "get-cracking.ogg",
     "title": "Get Cracking",
     "duration": 214.4
@@ -28,5 +18,20 @@
     "file": "morale-will-be-raised.ogg",
     "title": "Morale Will Be Raised",
     "duration": 219.96
+  },
+  {
+    "file": "eggscelent.ogg",
+    "title": "Eggscelent",
+    "duration": 229.88
+  },
+  {
+    "file": "work.ogg",
+    "title": "Work",
+    "duration": 243.2
+  },
+  {
+    "file": "i-dream-of-eggs.ogg",
+    "title": "I Dream of Eggs",
+    "duration": 283.44
   }
 ]

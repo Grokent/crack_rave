@@ -15,7 +15,7 @@ an in-game computer.
 - Runs a room-sign light show and turns the golf-cart roof bars into red/blue
   police lights.
 - Sweeps the egg scanner around the room with a rotating laser show.
-- Mutes the game music and plays a six-track dance-break rotation instead, with
+- Mutes the game music and plays a seven-track dance-break rotation instead, with
   crossfades between tracks.
 
 The event is server-authoritative and works in co-op. Every player should have
@@ -30,7 +30,7 @@ The dance-break music follows the in-game music and master volume sliders.
 ## Notes
 
 - Requires BepInEx 5.4.23 x64 (installed automatically by the mod manager).
-- All six music tracks are included in the package.
+- All seven music tracks are included in the package.
 - The event is server-authoritative; install it on the host, and every client
   should have the same version.
 
