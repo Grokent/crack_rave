@@ -1,12 +1,12 @@
 # CRACK Rave
 
-Adds a **dance break** to CRACK. The event joins the normal world-event rotation,
-and can also be started on demand with the console command **`DANCEBREAK`** from
-an in-game computer.
-
 ![CRACK Rave](https://raw.githubusercontent.com/Grokent/crack_rave/ac06872/docs/images/crack-rave-banner.webp)
 
 ## What it does
+
+Adds a **dance break** to CRACK. The event joins the normal world-event rotation,
+and can also be started on demand with the console command **`DANCEBREAK`** from
+an in-game computer.
 
 - Cuts the lights for the duration, then restores them.
 - Puts eight glowing necklaces on a table beside the pizza table.
@@ -16,36 +16,37 @@ an in-game computer.
   police lights.
 - Sweeps the egg scanner around the room with a rotating laser show.
 - Drifts iridescent soap bubbles through the main chamber; they pop on contact.
-
-## Performance
-
-The bubble effect is client-side and can be tuned in
-`BepInEx/config/Grokent.CrackRave.cfg`:
-
-- `Rave/Bubbles = false` turns it off entirely.
-- `Rave/BubbleRate` controls bubbles per second (default `20`, range `0–80`).
-  Lower it on slower GPUs; `0` behaves like disabling the effect.
 - Mutes the game music and plays a seven-track dance-break rotation instead, with
   crossfades between tracks.
 - Adds a **RAVE** station to the boombox radio with the same rotation, after the
-  game's stations. It coexists with Khovanet's Custom Radio instead of overriding
-  it (tested against Custom Radio 0.1.2).
+  game's stations.
 
 The event is server-authoritative and works in co-op. Every player should have
 the same version installed.
 
 ## Configuration
 
-`BepInEx/config/Grokent.CrackRave.cfg` covers duration, glowstick count, whether
-the lights cut, music trim, throw strength, trails, sign and cart light shows.
-The dance-break music follows the in-game music and master volume sliders.
+`BepInEx/config/Grokent.CrackRave.cfg` covers the event duration, glowstick
+count, blackout, music trim, throw strength, trails, sign and cart light shows,
+and the bubble effect. The dance-break music follows the in-game music and
+master volume sliders.
+
+The bubble effect is client-side, so each player can tune it independently:
+
+- `Rave/Bubbles` (default `true`) turns the effect on or off.
+- `Rave/BubbleRate` (default `20`, range `0–80`) sets bubbles per second. Lower
+  it on slower GPUs; `0` also disables the effect.
+
+## Compatibility
+
+- Works alongside Khovanet's **Custom Radio** (tested against `0.1.2`). The RAVE
+  station is appended after that mod's stations using its own station list,
+  rather than replacing or overriding its handling.
 
 ## Notes
 
 - Requires BepInEx 5.4.23 x64 (installed automatically by the mod manager).
 - All seven music tracks are included in the package.
-- The event is server-authoritative; install it on the host, and every client
-  should have the same version.
 
 ## AI use disclosure
 

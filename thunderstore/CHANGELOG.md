@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1
+
+- Glowsticks and glow necklaces now cast brighter coloured light and register with Buto
+  volumetric fog, matching the lantern/flashlight lighting path instead of only tinting
+  nearby surfaces.
+- Toned the glow necklaces down: point light 6 intensity / 8 m and ring emission 1.5x
+  (down from 15 / 12 m and 3x), so they no longer wash out the camera while still glowing.
+- Re-normalized all seven rave tracks from roughly -13.3/-14.9 LUFS to -10.5 LUFS with a
+  -1.5 dBTP ceiling, so the rotation is about 3-5 dB louder.
+
 ## 1.2.0
 
 - Added iridescent soap bubbles that fill the main chamber, drift down and pop

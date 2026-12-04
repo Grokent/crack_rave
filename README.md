@@ -2,8 +2,9 @@
 
 A standalone BepInEx 5 / Harmony plugin that adds a **dance break** to CRACK: the
 lights cut, glowing necklaces and glowsticks come out, the room signs and golf
-carts start strobing, the egg scanner throws a laser show, and a seven-track
-rotation takes over the music.
+carts start strobing, the egg scanner throws a laser show, iridescent bubbles fill
+the room, and a seven-track rotation takes over the music. The same rotation is
+also available as a **RAVE** station on the boombox.
 
 ![CRACK Rave](docs/images/crack-rave-banner.webp)
 
@@ -24,29 +25,31 @@ demand with the console command **`DANCEBREAK`** from an in-game computer.
 When it runs:
 
 - the lights cut for the duration (a full blackout),
-- eight glowing necklaces appear on a table beside the pizza table,
-- eight glowsticks in eight colours spawn for players to pick up and throw,
+- eight glowing necklaces appear on a table beside the pizza table, also casting coloured
+  light and volumetric glow,
+- eight glowsticks in eight colours spawn for players to pick up and throw, each casting
+  bright coloured light and a matching volumetric glow,
 - room signs chase and pulse, and golf-cart roof bars alternate red and blue,
 - the egg scanner sweeps the room and projects a rotating laser show,
-- slow soap bubbles drift down from the ceiling and pop when they hit anything,
+- iridescent bubbles fill the main chamber and pop when they hit anything,
 - the game's music is muted and a seven-track rave rotation plays instead,
 - everything is cleaned up and the lights come back when the event ends.
+
+The event is server-authoritative: the host spawns everything and syncs it, and
+each client drives its own light show and music from that state. Every player in
+a session should have the same version installed.
 
 ## Boombox station
 
 The same seven tracks are also available as a **RAVE** station on the boombox
-radio, after the game's four stations. The station plays the tracks in a fixed
-order and keeps every player on the same point in the playlist.
+radio, after the game's stations. The station plays the tracks in a fixed order
+and keeps every player on the same point in the playlist.
 
 It is compatible with [Custom Radio](https://thunderstore.io/c/crack/p/khovanet/Custom_Radio/):
 when that mod is installed, RAVE is added after its stations using its own
 station list instead of replacing or overriding it. It has been tested against
 Khovanet's Custom Radio 0.1.2. Players who want to hear the station should have
 this mod installed; the event itself is unaffected.
-
-The event is server-authoritative: the host spawns everything and syncs it, and
-each client drives its own light show and music from that state. Every player in
-a session should have the same version installed.
 
 ## Install
 
@@ -65,7 +68,7 @@ dependency.
 
 ## Configuration
 
-`BepInEx/config/Grokent.CrackRave.cfg`, rewritten by the game on first launch:
+`BepInEx/config/Grokent.CrackRave.cfg`, created on first launch:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -78,7 +81,7 @@ dependency.
 | `Rave/TrailThickness` | `0.09` | Thickness of each trail strand. |
 | `Rave/SignLightShow` | `true` | Animate the room signs. |
 | `Rave/CartPoliceLights` | `true` | Red/blue police alternation on the golf-cart roof bars. |
-| `Rave/Bubbles` | `true` | Slow bubbles drift down from the ceiling and pop on contact. |
+| `Rave/Bubbles` | `true` | Iridescent bubbles fill the chamber and pop on contact. |
 | `Rave/BubbleRate` | `20` | Bubbles emitted per second (0–80). Lower for slower GPUs; `0` disables them. |
 | `Radio/RaveStation` | `true` | Add a RAVE station to the boombox radio. |
 | `Debug/VerboseLogging` | `false` | Extra diagnostics in the BepInEx log. |

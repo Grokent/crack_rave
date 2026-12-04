@@ -196,10 +196,39 @@ namespace CrackRave
             _light = lightObject.AddComponent<Light>();
             _light.type = LightType.Point;
             _light.shadows = LightShadows.None;
-            _light.range = 15f;
-            _light.intensity = 10f;
+            _light.range = 20f;
+            _light.intensity = 35f;
+            AddVolumetricLight(lightObject);
 
             SetColor(colorIndex);
+        }
+
+        /// <summary>
+        /// Give the runtime light the same volumetric registration the game's lantern
+        /// and flashlight have. A bare Light tints nearby surfaces but contributes
+        /// nothing to Buto's fog, which is why the glowsticks looked flat next to a
+        /// lantern.
+        /// </summary>
+        internal static void AddVolumetricLight(GameObject lightObject)
+        {
+            if (lightObject == null)
+            {
+                return;
+            }
+            try
+            {
+                Type type = AccessTools.TypeByName("OccaSoftware.Buto.Runtime.ButoLight");
+                if (type == null)
+                {
+                    return;
+                }
+                Component component = lightObject.AddComponent(type);
+                AccessTools.Method(type, "SetInheritance")?.Invoke(component, new object[] { true });
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[Rave] couldn't add the volumetric light: " + ex.Message);
+            }
         }
 
         private static void AddCap(Transform parent, Material material, float y)
@@ -332,7 +361,7 @@ namespace CrackRave
             return material;
         }
 
-        internal static Material MakeMaterial(Color color, bool emissive, Material template)
+        internal static Material MakeMaterial(Color color, bool emissive, Material template, float emissionMultiplier = 3f)
         {
             Shader shader = Shader.Find("Universal Render Pipeline/Lit");
             if (shader == null)
@@ -346,11 +375,11 @@ namespace CrackRave
             Material material = shader != null
                 ? new Material(shader)
                 : new Material(template != null ? template.shader : Shader.Find("Unlit/Color"));
-            SetMaterialColor(material, color, emissive);
+            SetMaterialColor(material, color, emissive, emissionMultiplier);
             return material;
         }
 
-        internal static void SetMaterialColor(Material material, Color color, bool emissive)
+        internal static void SetMaterialColor(Material material, Color color, bool emissive, float emissionMultiplier = 3f)
         {
             if (material == null)
             {
@@ -377,7 +406,7 @@ namespace CrackRave
                 material.EnableKeyword("_EMISSION");
                 if (material.HasProperty("_EmissionColor"))
                 {
-                    material.SetColor("_EmissionColor", color * 3f);
+                    material.SetColor("_EmissionColor", color * emissionMultiplier);
                 }
             }
         }
@@ -385,6 +414,8 @@ namespace CrackRave
 
     public sealed class NecklaceVisual : MonoBehaviour
     {
+        private const float NecklaceEmission = 1.5f;
+
         private Material _ring;
         private Light _light;
         private int _color;
@@ -423,7 +454,7 @@ namespace CrackRave
             visual.transform.SetParent(root.transform, false);
 
             _ring = GlowstickVisual.MakeMaterial(
-                RavePalette.Colors[colorIndex], true, template);
+                RavePalette.Colors[colorIndex], true, template, NecklaceEmission);
 
             if (_necklaceMesh == null)
             {
@@ -444,7 +475,8 @@ namespace CrackRave
             _light.type = LightType.Point;
             _light.shadows = LightShadows.None;
             _light.range = 8f;
-            _light.intensity = 3f;
+            _light.intensity = 6f;
+            GlowstickVisual.AddVolumetricLight(lightObject);
 
             SetColor(colorIndex);
         }
@@ -456,7 +488,7 @@ namespace CrackRave
             Color color = RavePalette.Colors[index];
             if (_ring != null)
             {
-                GlowstickVisual.SetMaterialColor(_ring, color, true);
+                GlowstickVisual.SetMaterialColor(_ring, color, true, NecklaceEmission);
             }
             if (_light != null)
             {
